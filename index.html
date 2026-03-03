@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxeShop - Loja Premium de Tecnologia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <span class="logo-icon">L</span>
+                <span class="logo-text">LuxeShop</span>
+            </div>
+            <button class="close-sidebar" id="closeSidebar">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="#" onclick="navigateTo('home')" class="nav-item active">
+                <i class="fas fa-home"></i>
+                <span>Início</span>
+            </a>
+            <a href="#" onclick="navigateTo('produtos')" class="nav-item">
+                <i class="fas fa-box"></i>
+                <span>Produtos</span>
+            </a>
+            <a href="#" onclick="navigateTo('ofertas')" class="nav-item">
+                <i class="fas fa-bolt"></i>
+                <span>Ofertas</span>
+            </a>
+            <a href="#" onclick="navigateTo('pesquisa')" class="nav-item">
+                <i class="fas fa-search"></i>
+                <span>Pesquisa</span>
+            </a>
+            <a href="#" onclick="navigateTo('historico')" class="nav-item">
+                <i class="fas fa-history"></i>
+                <span>Histórico</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>&copy; 2024 LuxeShop. Todos os direitos reservados.</p>
+        </div>
+    </aside>
+
+    <!-- Header -->
+    <header class="header">
+        <button class="menu-btn" id="menuBtn">
+            <i class="fas fa-bars"></i>
+        </button>
+        <div class="header-spacer"></div>
+        <div class="header-actions">
+            <button class="cart-btn" id="cartBtn" onclick="openCart()">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
+            <div id="userMenu" class="user-menu">
+                <button class="login-btn" id="loginBtn" onclick="openAuth()">Login</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Page -->
+        <section id="home" class="page active">
+            <div class="hero">
+                <div class="hero-content">
+                    <div class="hero-tag">
+                        <i class="fas fa-mobile-alt"></i>
+                        <span>Tecnologia Premium</span>
+                    </div>
+                    <h1>Inovação em Cada Clique</h1>
+                    <p>Descubra os melhores produtos de tecnologia com preços exclusivos. Smartphones, notebooks, componentes e muito mais.</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" onclick="navigateTo('produtos')">Explorar Catálogo</button>
+                        <button class="btn btn-secondary" onclick="navigateTo('ofertas')">Ver Ofertas</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Categories -->
+            <section class="categories-section">
+                <h2>Categorias Populares</h2>
+                <div class="categories-grid">
+                    <button class="category-btn" onclick="filterByCategory('Smartphones')">Smartphones</button>
+                    <button class="category-btn" onclick="filterByCategory('Notebooks')">Notebooks</button>
+                    <button class="category-btn" onclick="filterByCategory('Tablets')">Tablets</button>
+                    <button class="category-btn" onclick="filterByCategory('Áudio')">Áudio</button>
+                    <button class="category-btn" onclick="filterByCategory('Componentes')">Componentes</button>
+                    <button class="category-btn" onclick="filterByCategory('Monitores')">Monitores</button>
+                </div>
+            </section>
+
+            <!-- Featured Products -->
+            <section class="featured-section">
+                <div class="section-header">
+                    <i class="fas fa-bolt"></i>
+                    <h2>Ofertas em Destaque</h2>
+                </div>
+                <div id="featuredProducts" class="products-grid"></div>
+            </section>
+
+            <!-- CTA Section -->
+            <section class="cta-section">
+                <div class="cta-content">
+                    <i class="fas fa-microchip"></i>
+                    <h2>Tecnologia de Ponta</h2>
+                    <p>Explore nossa coleção completa de produtos de tecnologia com as melhores marcas do mercado.</p>
+                    <button class="btn btn-primary" onclick="navigateTo('pesquisa')">Buscar Produtos</button>
+                </div>
+            </section>
+        </section>
+
+        <!-- Products Page -->
+        <section id="produtos" class="page">
+            <div class="page-header">
+                <h1>Catálogo de Produtos</h1>
+                <p id="productCount">Carregando...</p>
+            </div>
+
+            <div class="products-container">
+                <!-- Sidebar Filters -->
+                <aside class="filters-sidebar">
+                    <div class="filter-section">
+                        <h3>Categorias</h3>
+                        <div class="categories-list" id="categoriesList"></div>
+                    </div>
+
+                    <div class="filter-section">
+                        <h3>Ordenar por</h3>
+                        <select id="sortSelect" onchange="sortProducts(this.value)">
+                            <option value="popular">Mais Popular</option>
+                            <option value="price-low">Menor Preço</option>
+                            <option value="price-high">Maior Preço</option>
+                            <option value="rating">Melhor Avaliação</option>
+                        </select>
+                    </div>
+                </aside>
+
+                <!-- Products Grid -->
+                <div class="products-content">
+                    <div id="productsGrid" class="products-grid"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Offers Page -->
+        <section id="ofertas" class="page">
+            <div class="page-header">
+                <div class="header-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <h1>Ofertas Especiais</h1>
+                <p id="offersCount">Carregando...</p>
+            </div>
+            <div id="offersGrid" class="products-grid"></div>
+        </section>
+
+        <!-- Search Page -->
+        <section id="pesquisa" class="page">
+            <div class="page-header">
+                <h1>Buscar Produtos</h1>
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Buscar por nome, categoria ou descrição..." onkeyup="searchProducts()">
+                </div>
+            </div>
+            <div id="searchResults" class="products-grid"></div>
+        </section>
+
+        <!-- History Page -->
+        <section id="historico" class="page">
+            <div class="page-header">
+                <h1>Histórico de Compras</h1>
+                <p id="userGreeting"></p>
+            </div>
+            <div id="historyContent"></div>
+        </section>
+    </main>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Carrinho de Compras</h2>
+                <button class="close-btn" onclick="closeCart()">&times;</button>
+            </div>
+            <div id="cartItems" class="cart-items"></div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Total:</span>
+                    <span id="cartTotal">R$ 0,00</span>
+                </div>
+                <button class="btn btn-primary" onclick="checkout()">Finalizar Compra</button>
+                <button class="btn btn-secondary" onclick="closeCart()">Continuar Comprando</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div id="authModal" class="modal">
+        <div class="modal-content modal-auth">
+            <div class="modal-header">
+                <h2 id="authTitle">Login</h2>
+                <button class="close-btn" onclick="closeAuth()">&times;</button>
+            </div>
+            <form id="authForm" onsubmit="handleAuth(event)">
+                <div id="registerFields" style="display: none;">
+                    <div class="form-group">
+                        <label>Nome Completo</label>
+                        <input type="text" id="nameInput" placeholder="Seu nome">
+                    </div>
+                    <div class="form-group">
+                        <label>Telefone</label>
+                        <input type="tel" id="phoneInput" placeholder="(11) 99999-9999">
+                    </div>
+                    <div class="form-group">
+                        <label>Endereço</label>
+                        <input type="text" id="addressInput" placeholder="Rua, número, cidade">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="emailInput" placeholder="seu@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Senha</label>
+                    <input type="password" id="passwordInput" placeholder="••••••••" required>
+                </div>
+                <div id="authError" class="error-message"></div>
+                <button type="submit" class="btn btn-primary">Entrar</button>
+            </form>
+            <div class="auth-footer">
+                <p id="authToggleText">Não tem conta?</p>
+                <button type="button" class="link-btn" onclick="toggleAuthMode()">Cadastre-se aqui</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div id="overlay" class="overlay" onclick="closeSidebar()"></div>
+
+    <script src="js/products.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
